@@ -73,23 +73,37 @@
     revealed.forEach(show);
   }
 
+  /* Publication filter: Selected (default) / All / Journal / Conference */
+  const filterBar = document.querySelector(".pub-filters");
+  const pubList = document.getElementById("pub-list");
+  if (filterBar && pubList) {
+    const buttons = [...filterBar.querySelectorAll("button")];
+    const status = document.getElementById("filter-status");
+    filterBar.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        pubList.dataset.filter = button.dataset.filter;
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        const shown = [...pubList.children].filter(item => item.getClientRects().length > 0);
+        shown.forEach(show);
+        status.textContent = shown.length + (shown.length === 1 ? " publication shown." : " publications shown.");
+        scheduleUpdate();
+      });
+    }
+  }
+
   /* Enlarge a figure */
   const viewer = document.getElementById("figure-viewer");
   if (typeof viewer.showModal === "function") {
     const image = document.getElementById("figure-image");
     const title = document.getElementById("figure-title");
-    const caption = document.getElementById("figure-caption");
-    const openLink = document.getElementById("figure-open");
     for (const thumb of document.querySelectorAll(".pub-thumb")) {
       thumb.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const paper = thumb.closest(".pub");
         image.src = thumb.href;
         image.alt = thumb.querySelector("img").alt;
-        title.textContent = paper.querySelector(".pub-title").textContent.trim();
-        caption.textContent = thumb.dataset.caption || "";
-        openLink.href = thumb.href;
+        title.textContent = thumb.closest(".pub").querySelector(".pub-title").textContent.trim();
         viewer.showModal();
       });
     }

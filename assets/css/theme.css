@@ -1,16 +1,16 @@
-/* Layout after long-ling.com; PRISM slate neutrals with a blue accent. */
+/* Layout after long-ling.com; PRISM slate neutrals with a muted blue accent. */
 :root {
   color-scheme: light;
   --bg: #ffffff;
   --fg: #0f172a;
   --primary: #1e293b;
   --primary-light: #334155;
-  --accent: #2563eb;          /* lines, dots, tags */
-  --accent-light: #93c5fd;
-  --accent-dark: #1d4ed8;
-  --accent-ink: #1e40af;      /* dark blue for links and highlighted text */
-  --accent-wash: #eff6ff;
-  --accent-line: #bfdbfe;
+  --accent: #3d5f8f;          /* muted steel blue: lines, dots, tags */
+  --accent-light: #a9bcd6;
+  --accent-dark: #2e4a72;
+  --accent-ink: #2b4a75;      /* deep, low-key blue for links and highlights */
+  --accent-wash: #f3f6fa;
+  --accent-line: #d3deeb;
   --n50: #f8fafc;
   --n100: #f1f5f9;
   --n200: #e2e8f0;
@@ -257,20 +257,44 @@ button { font: inherit; }
   color: var(--accent-ink);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(30, 64, 175, .3);
+  text-decoration-color: rgba(43, 74, 117, .3);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   border-radius: 3px;
   transition: color .2s ease, background-color .2s ease, text-decoration-color .2s ease;
 }
 .prose a:hover, .callout a:hover, .card-detail a:hover, .star-list a:hover {
-  background: rgba(37, 99, 235, .08);
+  background: rgba(43, 74, 117, .07);
   text-decoration-color: var(--accent-dark);
 }
 
 /* ---------- Publications ---------- */
-.pub-toolbar { display: flex; justify-content: flex-end; margin: -8px 0 10px; }
-.scholar-link { font-size: .82rem; font-weight: 600; text-decoration: none; }
+.pub-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin: -4px 0 12px;
+}
+.pub-filters { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--n100); }
+.pub-filters button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--n600);
+  font-size: .8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.pub-filters button:hover { color: var(--primary); }
+.pub-filters button[aria-pressed="true"] { background: #fff; color: var(--accent-ink); font-weight: 600; box-shadow: var(--shadow-sm); }
+.js .pub-list[data-filter="selected"] > .pub:not([data-selected]),
+.js .pub-list[data-filter="journal"] > .pub:not([data-kind="journal"]),
+.js .pub-list[data-filter="conference"] > .pub:not([data-kind="conference"]) { display: none; }
+.scholar-link { margin-left: auto; font-size: .82rem; font-weight: 600; text-decoration: none; }
 .scholar-link:hover { color: var(--accent-dark); text-decoration: underline; }
 
 .pub-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px dashed var(--n300); }
@@ -306,9 +330,9 @@ button { font: inherit; }
   line-height: 1.5;
   letter-spacing: .01em;
 }
-.venue-tag.journal { background: var(--primary-light); color: #fff; }
-.venue-tag.conference { background: var(--accent); color: #fff; }
-.venue-tag.preprint { background: var(--n200); color: var(--n700); }
+.venue-tag.journal { background: var(--accent-ink); color: #fff; }
+.venue-tag.conference { background: #e1e8f2; color: var(--accent-ink); }
+.venue-tag.preprint { background: var(--n100); color: var(--n600); }
 .pub-year { color: var(--n500); font-size: .8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .pub-title { margin-bottom: 4px; color: var(--primary); font: 600 1.02rem/1.45 var(--sans); }
 .pub-title a { color: inherit; text-decoration: none; transition: color .2s ease; }
@@ -463,8 +487,6 @@ body:has(.figure-dialog[open]) { overflow: hidden; }
   border-bottom: 1px solid var(--n200);
 }
 .figure-toolbar h2 { flex: 1; color: var(--primary); font: 600 .98rem/1.4 var(--sans); }
-.figure-open { color: var(--accent-ink); font-size: .8rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
-.figure-open:hover { text-decoration: underline; }
 .close-figure {
   width: 34px;
   height: 34px;
@@ -480,7 +502,6 @@ body:has(.figure-dialog[open]) { overflow: hidden; }
 .close-figure:hover { border-color: var(--accent-light); background: var(--accent-wash); }
 .figure-stage { padding: 22px 24px; background: #fff; }
 .figure-stage img { width: auto; max-width: 100%; height: auto; max-height: 68vh; max-height: 68dvh; margin: 0 auto; }
-.figure-caption { padding: 12px 22px 18px; border-top: 1px solid var(--n200); color: var(--n600); font-size: .88rem; }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {

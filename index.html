@@ -84,9 +84,9 @@
         <div class="prose">
           <p>Hi, I am <strong>Chenye Wang</strong>, a Ph.D. student in Electrical Engineering at <a href="https://www.virginia.edu/" target="_blank" rel="noopener">University of Virginia</a>, advised by Prof. <a href="https://cshen317.github.io/" target="_blank" rel="noopener">Cong Shen</a>.</p>
           <p>Before that, I received my M.Eng. degree in Electronic and Information Engineering at <a href="https://www.fudan.edu.cn/en/" target="_blank" rel="noopener">Fudan University</a>, under the supervision of Prof. <a href="https://scholar.google.com/citations?user=D0YVu3oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yi Jiang</a> and later by Prof. <a href="https://fit.fudan.edu.cn/En/Data/View/1786" target="_blank" rel="noopener">Xin Wang</a>, in 2026. I received my B.Eng. degree in Communication Engineering from <a href="http://english.cqupt.edu.cn/" target="_blank" rel="noopener">Chongqing University of Posts and Telecommunications</a> in 2023.</p>
-          <p>My research interests include signal processing, AI/ML, and wireless communications. Currently, I am working on AI for spectrum sensing and reinforcement learning for spectrum slicing.</p>
+          <p>My research interests include <strong>signal processing</strong>, <strong>AI/ML</strong>, and <strong>wireless communications</strong>. Currently, I am working on <strong>AI for spectrum sensing</strong> and <strong>reinforcement learning for spectrum slicing</strong>.</p>
         </div>
-        <p class="callout">I am looking for a <strong>summer internship in 2027</strong>. I am also always open to research collaborations and coffee chats. Please feel free to <a href="mailto:wangchenye@virginia.edu">contact me</a> about any potential opportunities : )</p>
+        <p class="callout">I am looking for a <strong>summer internship in 2027</strong>. Please feel free to <a href="mailto:wangchenye@virginia.edu">contact me</a> about any potential opportunities : )</p>
       </section>
 
       <section class="section reveal" id="education" aria-labelledby="education-title">
@@ -153,17 +153,23 @@
       </section>
 
       <section class="section reveal" id="publications" aria-labelledby="publications-title">
-        <h2 class="section-title" id="publications-title">Selected Publications</h2>
+        <h2 class="section-title" id="publications-title">Publications</h2>
         <div class="pub-toolbar">
-          <a class="scholar-link" href="https://scholar.google.com/citations?user=CLM087YAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar <span aria-hidden="true">&rarr;</span></a>
+          <div class="pub-filters" role="group" aria-label="Filter publications" hidden>
+            <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
+            <button type="button" data-filter="all" aria-pressed="false">All</button>
+            <button type="button" data-filter="journal" aria-pressed="false">Journal</button>
+            <button type="button" data-filter="conference" aria-pressed="false">Conference</button>
+          </div>
+          <a class="scholar-link" href="https://scholar.google.com/citations?user=CLM087YAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&rarr;</span></a>
         </div>
+        <p class="sr-only" id="filter-status" role="status"></p>
 
-        <ol class="pub-list" id="pub-list">
-          <li class="pub reveal">
-            <a class="pub-thumb" href="assets/img/pubs/craft-architecture.svg"
-               data-caption="Fig. 2. CRAFT-TD (a) encodes one wideband stream. CRAFT-FD (b) encodes four frequency bands with shared weights. LN and GN denote layer and group normalization, respectively. A circled C denotes concatenation.">
-              <img src="assets/img/pubs/craft-architecture.svg" width="600" height="795" loading="lazy"
-                   alt="CRAFT architecture: (a) CRAFT-TD encodes the wideband IQ stream with Conv1D layers and causal transformers; (b) CRAFT-FD encodes four frequency bands with shared weights. Both end in an identity head and an activity head.">
+        <ol class="pub-list" id="pub-list" data-filter="selected">
+          <li class="pub reveal" data-kind="preprint" data-selected>
+            <a class="pub-thumb" href="assets/img/pubs/craft-overview.svg">
+              <img src="assets/img/pubs/craft-overview.svg" width="1259" height="794" loading="lazy"
+                   alt="Fig. 1 and Fig. 2 of the paper: a dual-drone observation window shown as time-domain IQ samples, a zoom on two 512-sample blocks and a four-channel spectrogram, next to the CRAFT-TD and CRAFT-FD architectures that end in identity and activity heads.">
             </a>
             <div class="pub-body">
               <div class="pub-meta"><span class="venue-tag preprint">Preprint</span><span class="pub-year">2026</span></div>
@@ -172,9 +178,24 @@
             </div>
           </li>
 
-          <li class="pub reveal">
-            <a class="pub-thumb" href="assets/img/pubs/iscc-system-architecture.svg"
-               data-caption="Fig. 1. The system architecture of the proposed multi-task ISCC system.">
+          <li class="pub reveal" data-kind="journal">
+            <a class="pub-thumb" href="assets/img/pubs/deepce-architecture.svg">
+              <img src="assets/img/pubs/deepce-architecture.svg" width="1557" height="537" loading="lazy"
+                   alt="DeepCE architecture: the received-signal and pilot tensors are concatenated, linearly embedded with a 2D positional encoding, passed through L transformer encoders, and reshaped into channel estimates.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag journal">IEEE WCL</span><span class="pub-year">2026</span></div>
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11684812" target="_blank" rel="noopener">Deep Channel Estimator for Superimposed Pilot-Aided MIMO-OFDM Systems</a></h3>
+              <p class="pub-authors">Deyu Lu, Yiyin Wang, <span class="me">Chenye Wang</span>, Liyu Cai, Tao Tao</p>
+              <p class="pub-venue"><em>IEEE Wireless Communications Letters</em>, vol. 15, pp. 5482&ndash;5486, 2026</p>
+              <p class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/11684812" target="_blank" rel="noopener">Paper</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="pub reveal" data-kind="journal" data-selected>
+            <a class="pub-thumb" href="assets/img/pubs/iscc-system-architecture.svg">
               <img src="assets/img/pubs/iscc-system-architecture.svg" width="1248" height="977" loading="lazy"
                    alt="System architecture: devices sense a common target, extract features, exchange them over the air with multicast beamforming, aggregate them with receive beamforming, and run multi-task inference.">
             </a>
@@ -189,9 +210,24 @@
             </div>
           </li>
 
-          <li class="pub reveal">
-            <a class="pub-thumb" href="assets/img/pubs/lattice-transceiver.svg"
-               data-caption="Fig. 1. Transceiver design in MIMO AirComp for FL using lattice quantization.">
+          <li class="pub reveal" data-kind="journal">
+            <a class="pub-thumb" href="assets/img/pubs/qnn-decoder-node.svg">
+              <img src="assets/img/pubs/qnn-decoder-node.svg" width="677" height="429" loading="lazy"
+                   alt="One-hidden-layer quasi-neural network node: the received sample and interference terms are weighted and summed, passed through activation nodes with biases, and combined into a likelihood.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag journal">IEEE TCOM</span><span class="pub-year">2025</span></div>
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/10794780" target="_blank" rel="noopener">Quasi-Neural Network-Based Decoder for Single-Carrier Communications</a></h3>
+              <p class="pub-authors">Qinghe Du, <span class="me">Chenye Wang</span>, Yi Jiang, Rong Ran</p>
+              <p class="pub-venue"><em>IEEE Transactions on Communications</em>, vol. 73, no. 7, pp. 4914&ndash;4924, Jul. 2025</p>
+              <p class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/10794780" target="_blank" rel="noopener">Paper</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="pub reveal" data-kind="conference" data-selected>
+            <a class="pub-thumb" href="assets/img/pubs/lattice-transceiver.svg">
               <img src="assets/img/pubs/lattice-transceiver.svg" width="1542" height="529" loading="lazy"
                    alt="Transceiver block diagram: each device partitions, normalizes, dithers, lattice-quantizes, maps and precodes its model update; the server decodes, reverse-maps and quantizes the received signal to recover the aggregated update.">
             </a>
@@ -206,11 +242,10 @@
             </div>
           </li>
 
-          <li class="pub reveal">
-            <a class="pub-thumb" href="assets/img/pubs/one-bit-quasi-nn.svg"
-               data-caption="Fig. 4. The Quasi-NN for modeling the one-bit quantized detector under ISI channel in SISO system.">
-              <img src="assets/img/pubs/one-bit-quasi-nn.svg" width="495" height="318" loading="lazy"
-                   alt="Quasi-neural network with two branches of Q-function and logarithm nodes for the real and imaginary parts, combined by an exponential node into a likelihood.">
+          <li class="pub reveal" data-kind="journal" data-selected>
+            <a class="pub-thumb" href="assets/img/pubs/one-bit-framework.svg">
+              <img src="assets/img/pubs/one-bit-framework.svg" width="652" height="616" loading="lazy"
+                   alt="Quasi-NN based sequence detection framework (one-bit ADC, Quasi-NN, Viterbi algorithm), with the Quasi-NN block expanded to show its Q-function, logarithm and exponential nodes.">
             </a>
             <div class="pub-body">
               <div class="pub-meta"><span class="venue-tag journal">IEEE WCL</span><span class="pub-year">2024</span></div>
@@ -224,9 +259,8 @@
             </div>
           </li>
 
-          <li class="pub reveal">
-            <a class="pub-thumb" href="assets/img/pubs/phase-shifter-calibration.svg"
-               data-caption="Fig. 1. The calibration system of an M &times; M phase shifter network.">
+          <li class="pub reveal" data-kind="conference" data-selected>
+            <a class="pub-thumb" href="assets/img/pubs/phase-shifter-calibration.svg">
               <img src="assets/img/pubs/phase-shifter-calibration.svg" width="768" height="396" loading="lazy"
                    alt="Calibration setup: a single-antenna transmitter sends pilots to an M-antenna receiver whose phase shifter network feeds M analog-to-digital converters.">
             </a>
@@ -239,6 +273,22 @@
                 <a href="https://ieeexplore.ieee.org/document/10681899" target="_blank" rel="noopener">Paper</a>
                 <a href="https://github.com/ChenyeWang-EE/Insertion-Loss-Calibration-for-A-Phase-Shifter-Network" target="_blank" rel="noopener">Code</a>
                 <a href="https://github.com/ChenyeWang-EE/Insertion-Loss-Calibration-for-A-Phase-Shifter-Network/blob/main/ICCC2024_Oral_pre.pdf" target="_blank" rel="noopener">Slides</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="pub reveal" data-kind="conference">
+            <a class="pub-thumb" href="assets/img/pubs/qnn-detector.svg">
+              <img src="assets/img/pubs/qnn-detector.svg" width="489" height="182" loading="lazy"
+                   alt="QNN-detector: the received sample enters a quasi-neural network whose normalized likelihoods drive a detection algorithm.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag conference">IEEE VTC2024-Spring</span><span class="pub-year">2024</span></div>
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/10683231" target="_blank" rel="noopener">Quasi-Neural Network based Sequence Detection for Single-Carrier Communications</a></h3>
+              <p class="pub-authors">Qinghe Du, <span class="me">Chenye Wang</span>, Yi Jiang, Rong Ran</p>
+              <p class="pub-venue"><em>IEEE 99th Vehicular Technology Conference (VTC2024-Spring)</em>, Singapore, Jun. 2024, pp. 1&ndash;5</p>
+              <p class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/10683231" target="_blank" rel="noopener">Paper</a>
               </p>
             </div>
           </li>
@@ -260,12 +310,12 @@
       <section class="section reveal" id="services" aria-labelledby="services-title">
         <h2 class="section-title" id="services-title">Professional Service</h2>
         <div class="service-group">
-          <h3>Technical Program Committee</h3>
+          <h3>Technical Program Committee Member</h3>
           <ul class="star-list">
-            <li>TPC Member, IEEE VTC2027-Fall</li>
-            <li>TPC Member, IEEE VTC2026-Fall</li>
-            <li>TPC Member, IEEE VTC2026-Spring</li>
-            <li>TPC Member, IEEE ICC 2026 Workshop on Task-Oriented and Generative Communications for 6G</li>
+            <li>IEEE VTC2027-Fall</li>
+            <li>IEEE VTC2026-Fall</li>
+            <li>IEEE VTC2026-Spring</li>
+            <li>IEEE ICC 2026 Workshop on Task-Oriented and Generative Communications for 6G</li>
           </ul>
         </div>
         <div class="service-group">
@@ -301,11 +351,9 @@
   <dialog class="figure-dialog" id="figure-viewer" aria-labelledby="figure-title">
     <div class="figure-toolbar">
       <h2 id="figure-title"></h2>
-      <a class="figure-open" id="figure-open" target="_blank" rel="noopener">Open SVG <span aria-hidden="true">&nearr;</span></a>
       <form method="dialog"><button class="close-figure" aria-label="Close figure">&times;</button></form>
     </div>
     <div class="figure-stage"><img id="figure-image" alt=""></div>
-    <p class="figure-caption" id="figure-caption"></p>
   </dialog>
 </body>
 </html>
