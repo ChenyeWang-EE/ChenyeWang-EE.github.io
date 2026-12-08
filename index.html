@@ -1,327 +1,311 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chenye Wang - Homepage</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Chenye Wang is a Ph.D. student in Electrical Engineering at the University of Virginia, working on signal processing, AI/ML, and wireless communications.">
   <meta name="google-site-verification" content="zfF_GVT9501_Yb5wxSwiHPQ2uRaHB7slxXyndewyS6Q">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
-  <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
-
+  <title>Chenye Wang - Homepage</title>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/font_sans_serif.css">
   <link rel="stylesheet" href="assets/css/theme.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/home.js" defer></script>
 </head>
-<body class="site-theme">
-  <nav class="top-nav">
-    <div class="nav-container">
-      <div class="nav-left">
-        <a href="./">Chenye Wang's Homepage</a>
-      </div>
-      <div class="nav-right">
-        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-      </div>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#about">Chenye Wang</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+        <a href="#services">Service</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <div class="wrapper">
-    <header class="sidebar">
-      <div class="profile-card">
-        <a class="image avatar">
-          <img src="assets/img/photo.jpg" alt="Profile avatar">
-        </a>
+  <div class="layout">
+    <aside class="profile" aria-label="Profile">
+      <div class="profile-inner">
+        <img class="avatar" src="assets/img/photo.jpg" width="4032" height="4032"
+             alt="Chenye Wang standing in front of snow-covered mountains" fetchpriority="high">
+        <h1 class="profile-name">Chenye Wang</h1>
+        <p class="profile-role">Ph.D. Student</p>
+        <p class="profile-org">Electrical Engineering<br>University of Virginia</p>
 
-        <h1 class="site-name">Chenye Wang</h1>
-        <p class="site-email">rqc6hk [at] virginia.edu</p>
+        <ul class="social" aria-label="Contact and profiles">
+          <li>
+            <a href="mailto:wangchenye@virginia.edu" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=CLM087YAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/ChenyeWang-EE" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/chenye-wang-07b728257" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="profile-email">wangchenye [at] virginia.edu</p>
 
-        <div class="social-icons">
-          <a href="mailto:rqc6hk@virginia.edu" title="Email"><i class="fa-solid fa-envelope"></i></a>
-          <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&authuser=1&user=CLM087YAAAAJ" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-          <a href="https://github.com/ChenyeWang-EE" title="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/chenye-wang-07b728257" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+        <div class="interests">
+          <h2>Research Interests</h2>
+          <ul>
+            <li>Signal Processing</li>
+            <li>AI / Machine Learning</li>
+            <li>Wireless Communications</li>
+          </ul>
         </div>
-
       </div>
-    </header>
+    </aside>
 
-    <section class="content">
-      <div class="section" id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="section-body">
-              <p>Hi, I am <strong>Chenye Wang</strong>, a Ph.D. student in Electrical Engineering at <a href="https://www.virginia.edu/" target="_blank" rel="noopener">University of Virginia</a>, advised by Prof. <a href="https://cshen317.github.io/" target="_blank" rel="noopener">Cong Shen</a>.</p>
-
-              Before that, I received my M.Eng. degree in Electronic and Information Engineering at <a href="https://www.fudan.edu.cn/en/" target="_blank" rel="noopener">Fudan University</a>, under the supervision of Prof. <a href="https://scholar.google.com/citations?user=D0YVu3oAAAAJ&hl=en" target="_blank" rel="noopener">Yi Jiang</a> and later by Prof. <a href="http://www.it.fudan.edu.cn/En/Data/View/1786" target="_blank" rel="noopener">Xin Wang</a>, in 2026. I received my B.Eng. degree in Communication Engineering from <a href="http://english.cqupt.edu.cn/" target="_blank" rel="noopener">Chongqing University of Post and Telecommunications</a> in 2023.</p>
-
-              <p>My research interests include signal processing, AI/ML, and wireless communications. Currently, I am working on AI for spectrum sensing and reinforcement learning for spectrum slicing.</p>
-          <!-- <p><strong><a href="assets/cv/CV_ChenyeWang.pdf" target="_blank" rel="noopener">Download my CV</a></strong></p> -->
+    <main class="content" id="main">
+      <section class="section reveal" id="about" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">About Me</h2>
+        <div class="prose">
+          <p>Hi, I am <strong>Chenye Wang</strong>, a Ph.D. student in Electrical Engineering at <a href="https://www.virginia.edu/" target="_blank" rel="noopener">University of Virginia</a>, advised by Prof. <a href="https://cshen317.github.io/" target="_blank" rel="noopener">Cong Shen</a>.</p>
+          <p>Before that, I received my M.Eng. degree in Electronic and Information Engineering at <a href="https://www.fudan.edu.cn/en/" target="_blank" rel="noopener">Fudan University</a>, under the supervision of Prof. <a href="https://scholar.google.com/citations?user=D0YVu3oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yi Jiang</a> and later by Prof. <a href="https://fit.fudan.edu.cn/En/Data/View/1786" target="_blank" rel="noopener">Xin Wang</a>, in 2026. I received my B.Eng. degree in Communication Engineering from <a href="http://english.cqupt.edu.cn/" target="_blank" rel="noopener">Chongqing University of Posts and Telecommunications</a> in 2023.</p>
+          <p>My research interests include signal processing, AI/ML, and wireless communications. Currently, I am working on AI for spectrum sensing and reinforcement learning for spectrum slicing.</p>
         </div>
-      </div>
+        <p class="callout">I am looking for a <strong>summer internship in 2027</strong>. I am also always open to research collaborations and coffee chats. Please feel free to <a href="mailto:wangchenye@virginia.edu">contact me</a> about any potential opportunities : )</p>
+      </section>
 
-      <div class="section" id="education">
-        <h2 class="section-title">Education</h2>
-        <div class="section-body">
+      <section class="section reveal" id="education" aria-labelledby="education-title">
+        <h2 class="section-title" id="education-title">Education</h2>
+        <div class="card-list">
+          <article class="card">
+            <div class="card-head">
+              <h3 class="card-title"><a href="https://www.virginia.edu/" target="_blank" rel="noopener">University of Virginia</a></h3>
+              <p class="card-period">Aug. 2026 &ndash; Present</p>
+            </div>
+            <div class="card-sub">
+              <p class="card-role">Ph.D. in Electrical Engineering</p>
+              <p class="card-place">Charlottesville, VA</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-head">
+              <h3 class="card-title"><a href="https://www.fudan.edu.cn/en/" target="_blank" rel="noopener">Fudan University</a></h3>
+              <p class="card-period">Sept. 2023 &ndash; Jun. 2026</p>
+            </div>
+            <div class="card-sub">
+              <p class="card-role">M.Eng. in Electronic and Information Engineering</p>
+              <p class="card-place">Shanghai, China</p>
+            </div>
+            <p class="card-detail">GPA: 3.71/4.0</p>
+          </article>
+          <article class="card">
+            <div class="card-head">
+              <h3 class="card-title"><a href="http://english.cqupt.edu.cn/" target="_blank" rel="noopener">Chongqing University of Posts and Telecommunications</a></h3>
+              <p class="card-period">Sept. 2019 &ndash; Jun. 2023</p>
+            </div>
+            <div class="card-sub">
+              <p class="card-role">B.Eng. in Communication Engineering</p>
+              <p class="card-place">Chongqing, China</p>
+            </div>
+            <p class="card-detail">GPA: 3.79/4.0, ranking: 1/243</p>
+          </article>
+        </div>
+      </section>
 
-          <div class="card">
-            <div class="experience-item">
-              <div class="experience-content">
-                <div class="exp-header">
-                  <p class="exp-title"><strong>University of Virginia</strong></p>
-                  <p class="exp-meta">Charlottesville, VA</p>
-                </div>
-                <div class="exp-header exp-subheader">
-                  <p class="exp-detail">Ph.D. in Electrical Engineering</p>
-                  <p class="exp-period">Aug. 2026 - Present</p>
-                </div>
+      <section class="section reveal" id="experience" aria-labelledby="experience-title">
+        <h2 class="section-title" id="experience-title">Intern Experience</h2>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <p class="timeline-when"><span class="timeline-kind">Industry</span><span>2025.06</span><span>2025.12</span></p>
+            <article class="card">
+              <div class="card-head">
+                <h3 class="card-title">Nokia Bell Labs Shanghai</h3>
+                <p class="card-period">June 2025 &ndash; Dec. 2025</p>
               </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="experience-item">
-              <div class="experience-content">
-                <div class="exp-header">
-                  <p class="exp-title"><strong>Fudan University</strong></p>
-                  <p class="exp-meta">Shanghai, China</p>
-                </div>
-                <div class="exp-header exp-subheader">
-                  <p class="exp-detail">M.Eng. in Electronic and Information Engineering</p>
-                  <p class="exp-period">Sept. 2023 - Jun. 2026</p>
-                </div>
-                <p class="exp-detail">GPA: 3.71/4.0</p>
-                <!-- <p class="exp-detail"><em>Advisors:</em> Prof. <a href="https://scholar.google.com/citations?user=D0YVu3oAAAAJ&hl=en" target="_blank" rel="noopener">Yi Jiang</a> and Prof. <a href="http://www.it.fudan.edu.cn/En/Data/View/1786" target="_blank" rel="noopener">Xin Wang</a></p> -->
+              <div class="card-sub">
+                <p class="card-role">Research Intern, NG-Wireless MTC</p>
+                <p class="card-place">Shanghai, China</p>
               </div>
-            </div>
-          </div>
+              <p class="card-detail">Supervisors: Dr. <a href="https://scholar.google.com/citations?user=6HKEBsoAAAAJ" target="_blank" rel="noopener">Chenhui Ye</a> and Dr. <a href="https://www.nokia.com/people/tao-tao/" target="_blank" rel="noopener">Tao Tao</a></p>
+              <ul class="star-list">
+                <li>Designed an OFDM end-to-end receiver using Transformer/ResNet architectures based on <a href="https://nvlabs.github.io/sionna/index.html" target="_blank" rel="noopener">NVIDIA Sionna</a> link-level simulation, achieving a 1&ndash;3 dB gain over a traditional LS/LMMSE channel estimator with LMMSE equalizer.</li>
+                <li>Developed a novel OFDM 2D positional encoding and integrated it into channel estimation for superimposed pilot (SIP)-aided MIMO-OFDM systems, outperforming the conventional 1D positional encoding.</li>
+                <li>Based on 3GPP RAN1 standards and specifications, proposed an SRS-aided DMRS overhead reduction for MIMO-OFDM channel estimation in 5G NR. Worked on the robustness and generalization evaluation of the proposed transformer model.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </section>
 
-          <div class="card">
-            <div class="experience-item">
-              <div class="experience-content">
-                <div class="exp-header">
-                  <p class="exp-title"><strong>Chongqing University of Post and Telecommunications</strong></p>
-                  <p class="exp-meta">Chongqing, China</p>
-                </div>
-                <div class="exp-header exp-subheader">
-                  <p class="exp-detail">B.Eng. in Communication Engineering</p>
-                  <p class="exp-period">Sept. 2019 - Jun. 2023</p>
-                </div>
-                <p class="exp-detail">GPA: 3.79/4.0, ranking: 1/243</p>
-              </div>
-            </div>
-          </div>
+      <section class="section reveal" id="publications" aria-labelledby="publications-title">
+        <h2 class="section-title" id="publications-title">Selected Publications</h2>
+        <div class="pub-toolbar">
+          <a class="scholar-link" href="https://scholar.google.com/citations?user=CLM087YAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar <span aria-hidden="true">&rarr;</span></a>
         </div>
-      </div>
 
-
-
-      <div class="section" id="internship">
-        <h2 class="section-title">Intern Experience</h2>
-        <div class="section-body">
-          <div class="card timeline-item">
-            <div class="experience-item">
-              <div class="experience-content">
-                <div class="exp-header">
-                  <p class="exp-title"><strong>Nokia Bell Labs Shanghai</strong></p>
-                  <p class="exp-meta">Shanghai, China</p>
-                </div>
-                <div class="exp-header exp-subheader">
-                  <p class="exp-detail">Research Intern, NG-Wireless MTC</p>
-                  <p class="exp-period">June 2025 - Dec. 2025</p>
-                </div>
-                <p class="exp-detail"><em>Supervisors:</em> Dr. <a href="https://scholar.google.com/citations?user=6HKEBsoAAAAJ" target="_blank" rel="noopener">Chenhui Ye</a> and Dr. <a href="https://www.nokia.com/people/tao-tao/" target="_blank" rel="noopener">Tao Tao</a></p>
-                <ul class="exp-list">
-                  <li>Designed an OFDM end-to-end receiver using Transformer/ResNet architectures based on <a href="https://nvlabs.github.io/sionna/index.html" target="_blank" rel="noopener">NVIDIA Sionna</a> link-level simulation, achieving a 1~3 dB gain over a traditional LS/LMMSE channel estimator with LMMSE equalizer.</li>
-                  <li>Developed a novel OFDM 2D positional encoding and integrated it into channel estimation for superimposed pilot(SIP)-aided MIMO-OFDM systems, outperform the conventional 1D positional encoding.</li>
-                  <li>Based on 3GPP RAN1 standards and specifications, proposed an SRS-aided DMRS overhead reduction for MIMO-OFDM channel estimation in 5G NR. Worked on the robustness and generalization evaluation of the proposed transformer model.</li>
-                </ul>
-              </div>
+        <ol class="pub-list" id="pub-list">
+          <li class="pub reveal">
+            <a class="pub-thumb" href="assets/img/pubs/craft-architecture.svg"
+               data-caption="Fig. 2. CRAFT-TD (a) encodes one wideband stream. CRAFT-FD (b) encodes four frequency bands with shared weights. LN and GN denote layer and group normalization, respectively. A circled C denotes concatenation.">
+              <img src="assets/img/pubs/craft-architecture.svg" width="600" height="795" loading="lazy"
+                   alt="CRAFT architecture: (a) CRAFT-TD encodes the wideband IQ stream with Conv1D layers and causal transformers; (b) CRAFT-FD encodes four frequency bands with shared weights. Both end in an identity head and an activity head.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag preprint">Preprint</span><span class="pub-year">2026</span></div>
+              <h3 class="pub-title">When to Stop Listening: Adaptive Drone Detection and Fingerprinting</h3>
+              <p class="pub-authors"><span class="me">Chenye Wang</span>, Cong Shen</p>
             </div>
-          </div>
+          </li>
+
+          <li class="pub reveal">
+            <a class="pub-thumb" href="assets/img/pubs/iscc-system-architecture.svg"
+               data-caption="Fig. 1. The system architecture of the proposed multi-task ISCC system.">
+              <img src="assets/img/pubs/iscc-system-architecture.svg" width="1248" height="977" loading="lazy"
+                   alt="System architecture: devices sense a common target, extract features, exchange them over the air with multicast beamforming, aggregate them with receive beamforming, and run multi-task inference.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag journal">IEEE TWC</span><span class="pub-year">2026</span></div>
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11223694" target="_blank" rel="noopener">Decentralized Integration of Sensing-Communication-Computation for Multi-Task Edge AI Inference</a></h3>
+              <p class="pub-authors"><span class="me">Chenye Wang</span>, Zeming Zhuang, Dingzhu Wen, Yuanming Shi, Xin Wang</p>
+              <p class="pub-venue"><em>IEEE Transactions on Wireless Communications</em>, vol. 25, pp. 6553&ndash;6567, 2026</p>
+              <p class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/11223694" target="_blank" rel="noopener">Paper</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="pub reveal">
+            <a class="pub-thumb" href="assets/img/pubs/lattice-transceiver.svg"
+               data-caption="Fig. 1. Transceiver design in MIMO AirComp for FL using lattice quantization.">
+              <img src="assets/img/pubs/lattice-transceiver.svg" width="1542" height="529" loading="lazy"
+                   alt="Transceiver block diagram: each device partitions, normalizes, dithers, lattice-quantizes, maps and precodes its model update; the server decodes, reverse-maps and quantizes the received signal to recover the aggregated update.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag conference">IEEE ICC 2025</span><span class="pub-year">2025</span></div>
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11160731" target="_blank" rel="noopener">MIMO Over-the-Air Federated Learning with Spiking Neural Network via Lattice Code</a></h3>
+              <p class="pub-authors"><span class="me">Chenye Wang</span>, Youlong Wu, Ting Wang, Yuanming Shi</p>
+              <p class="pub-venue"><em>IEEE International Conference on Communications (ICC)</em>, 2025, pp. 3437&ndash;3442</p>
+              <p class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/11160731" target="_blank" rel="noopener">Paper</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="pub reveal">
+            <a class="pub-thumb" href="assets/img/pubs/one-bit-quasi-nn.svg"
+               data-caption="Fig. 4. The Quasi-NN for modeling the one-bit quantized detector under ISI channel in SISO system.">
+              <img src="assets/img/pubs/one-bit-quasi-nn.svg" width="495" height="318" loading="lazy"
+                   alt="Quasi-neural network with two branches of Q-function and logarithm nodes for the real and imaginary parts, combined by an exponential node into a likelihood.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag journal">IEEE WCL</span><span class="pub-year">2024</span></div>
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/10552789" target="_blank" rel="noopener">Optimal Sequence Detection for a One-Bit ADC Receiver Using a Quasi-Neural Network</a></h3>
+              <p class="pub-authors"><span class="me">Chenye Wang</span>, Qinghe Du, Yi Jiang</p>
+              <p class="pub-venue"><em>IEEE Wireless Communications Letters</em>, vol. 13, no. 8, pp. 2280&ndash;2284, Aug. 2024</p>
+              <p class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/10552789" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/ChenyeWang-EE/Quasi-NN-based_one-bit-detection" target="_blank" rel="noopener">Code</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="pub reveal">
+            <a class="pub-thumb" href="assets/img/pubs/phase-shifter-calibration.svg"
+               data-caption="Fig. 1. The calibration system of an M &times; M phase shifter network.">
+              <img src="assets/img/pubs/phase-shifter-calibration.svg" width="768" height="396" loading="lazy"
+                   alt="Calibration setup: a single-antenna transmitter sends pilots to an M-antenna receiver whose phase shifter network feeds M analog-to-digital converters.">
+            </a>
+            <div class="pub-body">
+              <div class="pub-meta"><span class="venue-tag conference">IEEE/CIC ICCC 2024</span><span class="pub-year">2024</span></div>
+              <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/10681899" target="_blank" rel="noopener">Insertion Loss Calibration for A Phase Shifter Network</a></h3>
+              <p class="pub-authors"><span class="me">Chenye Wang</span>, Wei Zhang, Yi Jiang</p>
+              <p class="pub-venue"><em>IEEE/CIC International Conference on Communications in China (ICCC)</em>, 2024, pp. 2083&ndash;2088</p>
+              <p class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/10681899" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/ChenyeWang-EE/Insertion-Loss-Calibration-for-A-Phase-Shifter-Network" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/ChenyeWang-EE/Insertion-Loss-Calibration-for-A-Phase-Shifter-Network/blob/main/ICCC2024_Oral_pre.pdf" target="_blank" rel="noopener">Slides</a>
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section reveal" id="awards" aria-labelledby="awards-title">
+        <h2 class="section-title" id="awards-title">Honors and Awards</h2>
+        <ul class="award-list">
+          <li><strong>Outstanding Graduate of Shanghai</strong>, 2026</li>
+          <li><strong>Corporate Scholarship</strong>, Fudan University, 2025</li>
+          <li><strong>National Scholarship</strong> (Top 0.4%), 2024</li>
+          <li><strong>Outstanding Student</strong>, Fudan University, 2024</li>
+          <li><strong>Meritorious Winner</strong>, <a href="https://contest.comap.com/undergraduate/contests/mcm/contests/2022/results/" target="_blank" rel="noopener">International Mathematical Contest in Modeling (MCM)</a>, 2022</li>
+          <li><strong>National Second Prize</strong>, <a href="https://en.mcm.edu.cn/" target="_blank" rel="noopener">Contemporary Undergraduate Mathematical Contest in Modeling</a>, 2021</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" id="services" aria-labelledby="services-title">
+        <h2 class="section-title" id="services-title">Professional Service</h2>
+        <div class="service-group">
+          <h3>Technical Program Committee</h3>
+          <ul class="star-list">
+            <li>TPC Member, IEEE VTC2027-Fall</li>
+            <li>TPC Member, IEEE VTC2026-Fall</li>
+            <li>TPC Member, IEEE VTC2026-Spring</li>
+            <li>TPC Member, IEEE ICC 2026 Workshop on Task-Oriented and Generative Communications for 6G</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="section" id="publications">
-        <h2 class="section-title">Selected Publications</h2>
-        <div class="section-body">
-          <div class="publications">
-            <ol class="bibliography">
-              <li>
-                <div class="pub-row">
-                    <div class="pub-content">
-                      <div class="title"><a href="https://ieeexplore.ieee.org/document/11223694" target="_blank" rel="noopener">Decentralized Integration of Sensing-Communication-Computation for Multi-Task Edge AI Inference</a></div>
-                      <div class="periodical"><em><strong>IEEE Transactions on Wireless Communications</strong></em></div>
-                    <div class="author"><strong>Chenye Wang</strong>, Zeming Zhuang, Dingzhu Wen, Yuanming Shi and Xin Wang</div>
-                    </div>
-                  </div>
-              </li>
-
-
-
-              <li>
-                <div class="pub-row">
-                    <div class="pub-content">
-                      <div class="title"><a href="https://ieeexplore.ieee.org/document/11160731" target="_blank" rel="noopener">MIMO Over-the-Air Federated Learning with Spiking Neural Network via Lattice Code</a></div>
-                      <div class="periodical"><em><strong>IEEE International Conference on Communications (ICC)</strong></em></div>
-                    <div class="author"><strong>Chenye Wang</strong>, Youlong Wu, Ting Wang and Yuanming Shi</div>
-                    </div>
-                  </div>
-              </li>
-
-              <li>
-                <div class="pub-row">
-                    <div class="pub-content">
-                      <div class="title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10552789" target="_blank" rel="noopener">Optimal Sequence Detection for A One-Bit ADC Receiver Using A Quasi-Neural Network</a></div>
-                      <div class="periodical"><em><strong>IEEE Wireless Communications Letters</strong></em></div>
-                    <div class="author"><strong>Chenye Wang</strong>, Qinghe Du and Yi Jiang</div>
-                    </div>
-                  </div>
-              </li>
-
-              <li>
-                <div class="pub-row">
-                    <div class="pub-content">
-                      <div class="title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10681899" target="_blank" rel="noopener">Insertion Loss Calibration for A Phase Shifter Network</a></div>
-                      <div class="periodical"><em><strong>IEEE/CIC International Conference on Communications in China (ICCC)</strong></em></div>
-                    <div class="author"><strong>Chenye Wang</strong>, Wei Zhang and Yi Jiang</div>
-                    </div>
-                  </div>
-              </li>
-
-              <!-- <li>
-                <div class="pub-row">
-                    <div class="pub-content">
-                      <div class="title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10683231" target="_blank" rel="noopener">Quasi-Neural Network based Sequence Detection for Single-Carrier Communications</a></div>
-                      <div class="periodical"><em><strong>IEEE 99th Vehicular Technology Conference (VTC2024-Spring)</strong></em>, Singapore, Jun. 2024, pp. 01-05</div>
-                    <div class="author">Qinghe Du, <strong>Chenye Wang</strong>, Yi Jiang and Rong Ran</div>
-                    </div>
-                  </div>
-              </li> -->
-            </ol>
-          </div>
+        <div class="service-group">
+          <h3>Conference Reviewer</h3>
+          <ul class="star-list">
+            <li>IEEE WCNC, IEEE ICC Workshops, IEEE ISIT, IEEE VTC</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="section" id="academic-services">
-        <h2 class="section-title">Academic Services</h2>
-        <div class="section-body">
-          <div class="service-group">
-            <p class="service-title"><strong>Journal Reviewer:</strong></p>
-            <ul class="service-list">
-              IEEE Transactions on Wireless Communications; IEEE Transactions on Communications; IEEE Journal on Selected Areas in Communications; IEEE Transactions on Green Communications and Networking; IEEE Transactions on Vehicular Technology
-            </ul>
-          </div>
-
-          <div class="service-group">
-            <p class="service-title"><strong>Conference Reviewer:</strong></p>
-            <ul class="service-list">
-              WCNC 2026; ICC Workshops 2025, 2026; ISIT 2026; VTC2026-Spring, VTC2026-Fall
-            </ul>
-          </div>
-
-          <div class="service-group">
-            <p class="service-title"><strong>TPC:</strong></p>
-            <ul class="service-list">
-              <li>VTC2027-Fall: AI and Machine Learning for Communications</li>
-              <li>VTC2026-Fall: Machine Learning and AI for Communications</li>
-              <li>VTC2026-Spring: Signal Processing for Wireless Communications, Cooperative Communication</li>
-              <li>ICC 2026 Workshop: Task-Oriented and Generative Communications for 6G</li>
-            </ul>
-          </div>
+        <div class="service-group">
+          <h3>Journal Reviewer</h3>
+          <ul class="star-list">
+            <li>IEEE JSAC</li>
+            <li>IEEE TWC, TCOM, TGCN, TVT</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="section" id="awards">
-        <h2 class="section-title">Selected Honors and Awards</h2>
-        <div class="section-body">
-          <div class="awards-grid">
-            <div class="award-item">
-              <span class="award-icon"></span>
-              <div class="award-text"><strong>Outstanding Graduate of Shanghai</strong>, 2026</div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon"></span>
-              <div class="award-text"><strong>Corporate Scholarship</strong>, Fudan University, 2025</div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon"></span>
-              <div class="award-text"><strong>National Scholarship</strong> (Top 0.4%), 2024</div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon"></span>
-              <div class="award-text"><strong>Outstanding Student</strong>, Fudan University, 2024</div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon"></span>
-              <div class="award-text"><strong>First Class Scholarship</strong>, CQUPT, 2021, 2022</div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon"></span>
-              <div class="award-text"><strong>Meritorious Winner</strong>, <a href="https://contest.comap.com/undergraduate/contests/mcm/contests/2022/results/" target="_blank" rel="noopener">International Mathematical Contest in Modeling</a>, 2022</div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon"></span>
-              <div class="award-text"><strong>National Second Prize</strong>, <a href="https://en.mcm.edu.cn/" target="_blank" rel="noopener">Contemporary Undergraduate Mathematical Contest in Modeling</a>, 2021</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       <div class="visitor-card" id="visitors">
         <div class="visitor-card-body">
           <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=300&t=n&d=ArarfHPPmR1ucyuaURIkp1cDUShu1dOodqkyq6AEfEM&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff"></script>
         </div>
       </div>
-
-    </section>
-
+    </main>
   </div>
 
-  <script src="assets/js/scale.fix.js"></script>
-  <script>
-    (function() {
-      const themeToggle = document.getElementById('themeToggle');
-      const icon = themeToggle.querySelector('i');
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Chenye Wang</p>
+      <p>Last updated: December 2026</p>
+    </div>
+  </footer>
 
-      function setTheme(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        icon.classList.toggle('fa-sun', isDark);
-        icon.classList.toggle('fa-moon', !isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      }
-
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
-
-      themeToggle.addEventListener('click', function() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        setTheme(!isDark);
-      });
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.section').forEach(function(el) {
-          observer.observe(el);
-        });
-      } else {
-        document.querySelectorAll('.section').forEach(function(el) {
-          el.classList.add('visible');
-        });
-      }
-    })();
-  </script>
+  <dialog class="figure-dialog" id="figure-viewer" aria-labelledby="figure-title">
+    <div class="figure-toolbar">
+      <h2 id="figure-title"></h2>
+      <a class="figure-open" id="figure-open" target="_blank" rel="noopener">Open SVG <span aria-hidden="true">&nearr;</span></a>
+      <form method="dialog"><button class="close-figure" aria-label="Close figure">&times;</button></form>
+    </div>
+    <div class="figure-stage"><img id="figure-image" alt=""></div>
+    <p class="figure-caption" id="figure-caption"></p>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,104 @@
+(() => {
+  const header = document.querySelector(".site-header");
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("site-nav");
+  const navLinks = [...nav.querySelectorAll("a")];
+  const sections = navLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
+
+  /* Mobile menu */
+  function setMenu(open) {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuButton.hidden = false;
+  menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", event => { if (!header.contains(event.target)) setMenu(false); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  window.matchMedia("(min-width: 1001px)").addEventListener("change", () => setMenu(false));
+
+  /* Highlight the section being read */
+  let frameRequested = false;
+  function updateCurrentSection() {
+    frameRequested = false;
+    const readingLine = header.offsetHeight + Math.min(160, window.innerHeight * .25);
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= readingLine) current = section;
+    }
+    const root = document.documentElement;
+    if (window.scrollY + root.clientHeight >= root.scrollHeight - 2) current = sections[sections.length - 1];
+    for (const link of navLinks) {
+      if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+    header.classList.toggle("scrolled", window.scrollY > 4);
+  }
+  function scheduleUpdate() {
+    if (frameRequested) return;
+    frameRequested = true;
+    requestAnimationFrame(updateCurrentSection);
+  }
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  updateCurrentSection();
+
+  /* Fade sections and papers in as they enter the viewport.
+     Anything already on screen is shown at once, and everything is shown
+     if the observer never answers, so content can never stay hidden. */
+  const revealed = [...document.querySelectorAll(".reveal")];
+  const show = element => element.classList.add("is-visible");
+  if ("IntersectionObserver" in window) {
+    let answered = false;
+    const observer = new IntersectionObserver(entries => {
+      answered = true;
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          show(entry.target);
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+    for (const element of revealed) {
+      if (element.getBoundingClientRect().top < window.innerHeight) show(element);
+      else observer.observe(element);
+    }
+    setTimeout(() => { if (!answered) revealed.forEach(show); }, 2000);
+  } else {
+    revealed.forEach(show);
+  }
+
+  /* Enlarge a figure */
+  const viewer = document.getElementById("figure-viewer");
+  if (typeof viewer.showModal === "function") {
+    const image = document.getElementById("figure-image");
+    const title = document.getElementById("figure-title");
+    const caption = document.getElementById("figure-caption");
+    const openLink = document.getElementById("figure-open");
+    for (const thumb of document.querySelectorAll(".pub-thumb")) {
+      thumb.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const paper = thumb.closest(".pub");
+        image.src = thumb.href;
+        image.alt = thumb.querySelector("img").alt;
+        title.textContent = paper.querySelector(".pub-title").textContent.trim();
+        caption.textContent = thumb.dataset.caption || "";
+        openLink.href = thumb.href;
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener("click", event => {
+      if (event.target !== viewer) return;
+      const box = viewer.getBoundingClientRect();
+      const outside = event.clientX < box.left || event.clientX > box.right ||
+                      event.clientY < box.top || event.clientY > box.bottom;
+      if (outside) viewer.close();
+    });
+  }
+})();
