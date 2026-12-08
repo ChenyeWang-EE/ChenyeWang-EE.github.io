@@ -227,7 +227,7 @@ button { font: inherit; }
 .section-title::after {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--accent) 0 44px, var(--n200) 44px);
+  background: var(--n200);
   content: "";
 }
 
