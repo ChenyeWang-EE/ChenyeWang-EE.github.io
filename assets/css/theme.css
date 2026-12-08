@@ -445,6 +445,15 @@ button { font: inherit; }
 .service-group h3 { margin-bottom: 6px; color: var(--primary); font: 600 .97rem/1.4 var(--sans); }
 .service-group .star-list { margin-top: 0; }
 .service-group .star-list li { margin-bottom: 3px; font-size: .93rem; }
+.track { color: var(--n600); }
+
+/* Numbers such as page ranges must not be turned into phone links by the browser */
+a[x-apple-data-detectors], a[href^="tel:"] {
+  color: inherit !important;
+  font: inherit !important;
+  text-decoration: none !important;
+  pointer-events: none;
+}
 
 /* Visitor map (original widget) */
 .visitor-card { display: flex; justify-content: center; padding: 8px 0 32px; }
