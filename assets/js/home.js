@@ -53,6 +53,7 @@
      if the observer never answers, so content can never stay hidden. */
   const revealed = [...document.querySelectorAll(".reveal")];
   const show = element => element.classList.add("is-visible");
+  const pending = new Set();
   if ("IntersectionObserver" in window) {
     let answered = false;
     const observer = new IntersectionObserver(entries => {
@@ -66,12 +67,35 @@
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
     for (const element of revealed) {
       if (element.getBoundingClientRect().top < window.innerHeight) show(element);
-      else observer.observe(element);
+      else {
+        observer.observe(element);
+        pending.add(element);
+      }
     }
     setTimeout(() => { if (!answered) revealed.forEach(show); }, 2000);
   } else {
     revealed.forEach(show);
   }
+
+  /* Safety net: shortly after any scroll (including jumps from the menu),
+     show whatever is on screen, in case the observer is late. */
+  let checkQueued = false;
+  function revealOnScreen() {
+    checkQueued = false;
+    for (const element of pending) {
+      if (element.classList.contains("is-visible") || element.getBoundingClientRect().top < window.innerHeight) {
+        show(element);
+        pending.delete(element);
+      }
+    }
+    if (!pending.size) window.removeEventListener("scroll", queueRevealCheck);
+  }
+  function queueRevealCheck() {
+    if (checkQueued) return;
+    checkQueued = true;
+    setTimeout(revealOnScreen, 150);
+  }
+  if (pending.size) window.addEventListener("scroll", queueRevealCheck, { passive: true });
 
   /* Publication filter: Selected (default) / All / Journal / Conference */
   const filterBar = document.querySelector(".pub-filters");

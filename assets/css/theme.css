@@ -616,3 +616,5 @@ body:has(.figure-dialog[open]) { overflow: hidden; }
   .profile { position: static; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+.nowrap { white-space: nowrap; }
